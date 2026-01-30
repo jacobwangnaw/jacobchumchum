@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bebo Ultimate Surprise</title>
+<style>
+body{margin:0;font-family:Arial;color:white;text-align:center;font-size:30px;overflow:hidden;animation:bgShift 12s infinite alternate;}
+@keyframes bgShift{0%{background:#ff3b3b;}50%{background:#ff69b4;}100%{background:#ff3b3b;}}
+.container{padding:20px;}
+button{font-size:28px;padding:16px 40px;margin:12px;border-radius:14px;border:none;cursor:pointer;}
+.yes{background:#00cc66;color:white;}
+.no{background:#ff4d4d;color:white;}
+img.bg{position:fixed;width:140px;opacity:0.5;}
+#img1{top:10px;left:10px;}#img2{bottom:10px;right:10px;}#img3{top:10px;right:10px;}
+.heart{position:fixed;color:pink;font-size:26px;animation:float 7s linear infinite;}
+@keyframes float{0%{bottom:-20px;opacity:0;}50%{opacity:1;}100%{bottom:100%;opacity:0;}}
+.box{display:inline-block;width:120px;height:120px;background:#ffccff;margin:10px;border-radius:16px;line-height:120px;font-size:22px;color:#333;cursor:pointer;}
+.choice{background:#ffd1dc;color:#333;}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="music1.mp3" loop></audio>
+<audio id="popSound" src="pop.mp3"></audio>
+
+<img src="cinna1.jpeg" class="bg" id="img1">
+<img src="cinna2.jpeg" class="bg" id="img2">
+<img src="cinna3.png" class="bg" id="img3">
+
+<div class="container"><div id="screen"></div></div>
+
+<script>
+const bgMusic=document.getElementById('bgMusic');
+const popSound=document.getElementById('popSound');
+const screen=document.getElementById('screen');
+function pop(){popSound.currentTime=0;popSound.play();}
+
+// Floating hearts
+setInterval(()=>{const h=document.createElement('div');h.className='heart';h.innerHTML='💖';h.style.left=Math.random()*100+'%';document.body.appendChild(h);setTimeout(()=>h.remove(),7000);},700);
+
+let qIndex=0;
+const questions=[
+ 'Do you love me, Bebo? 💖',
+ 'I love you so much you know that right? 🥺',
+ 'Are you happy with me? 😊',
+ 'Will you always stay with me? 💕'
+];
+
+function startSurprise(){bgMusic.play();pop();showQuestion();}
+
+function showQuestion(){screen.innerHTML=`<h1>${questions[qIndex]}</h1>
+ <button class='yes' onclick='answerYes()'>YES</button>
+ <button class='no' onclick='answerNo()'>NO</button>`;}
+
+function answerYes(){pop();qIndex++; if(qIndex<questions.length){showQuestion();} else{tapGame();}}
+function answerNo(){pop();alert('No is not allowed 😜');}
+
+// Game 1: Tap Game
+let taps=0;
+function tapGame(){screen.innerHTML=`<h1>Game 1 🎯</h1><h2>Tap the heart 7 times!</h2><button class='yes' onclick='tapHeart()'>💖 TAP</button><h2 id='tapCount'>0 / 7</h2>`;}
+function tapHeart(){pop();taps++;document.getElementById('tapCount').innerText=taps+' / 7'; if(taps>=7){oddOneOut1();}}
+
+// Game 2: Odd One Out (Round 1)
+function oddOneOut1(){screen.innerHTML=`<h1>Game 2 🧠 Odd One Out</h1>
+<h2>Which is different?</h2>
+<button class='choice' onclick='oddCorrect()'>🍎 Apple</button>
+<button class='choice' onclick='oddWrong()'>🍌 Banana</button>
+<button class='choice' onclick='oddWrong()'>🍊 Orange</button>
+<button class='choice' onclick='oddWrong()'>🥭 Mango</button>
+<h3>(Hint: Think color 😜)</h3>`;}
+function oddCorrect(){pop();oddOneOut2();}
+function oddWrong(){pop();alert('Oops! Try again Bebo 💕');}
+
+// Game 3: Odd One Out (Round 2)
+function oddOneOut2(){screen.innerHTML=`<h1>Odd One Out - Round 2</h1>
+<h2>Which is different?</h2>
+<button class='choice' onclick='oddWrong()'>⚽ Football</button>
+<button class='choice' onclick='oddWrong()'>🏀 Basketball</button>
+<button class='choice' onclick='oddCorrect2()'>🎮 Video Game</button>
+<button class='choice' onclick='oddWrong()'>🏐 Volleyball</button>`;}
+function oddCorrect2(){pop();footballGuess();}
+
+// Game 4: Guess the Footballer
+function footballGuess(){screen.innerHTML=`<h1>Game 3 ⚽ Guess the Footballer</h1>
+<h2>M _ S S I</h2>
+<button class='choice' onclick='footballCorrect()'>MESSI</button>
+<button class='choice' onclick='footballWrong()'>PEDRI</button>
+<button class='choice' onclick='footballWrong()'>OLMO</button>`;}
+function footballCorrect(){pop();footballGuess2();}
+function footballWrong(){pop();alert('Nope 😜 Try again!');}
+
+function footballGuess2(){screen.innerHTML=`<h1>Guess Again ⚽</h1>
+<h2>Y _ M A L</h2>
+<button class='choice' onclick='footballWrong()'>PEDRI</button>
+<button class='choice' onclick='footballCorrect2()'>YAMAL</button>
+<button class='choice' onclick='footballWrong()'>OLMO</button>`;}
+function footballCorrect2(){pop();favNumberGame();}
+
+// Game 5: Favourite Number
+function favNumberGame(){screen.innerHTML=`<h1>Game 4 🔢</h1>
+<h2>Guess my favourite number</h2>
+<button class='choice' onclick='numWrong()'>7</button>
+<button class='choice' onclick='numCorrect()'>10</button>
+<button class='choice' onclick='numWrong()'>5</button>
+<button class='choice' onclick='numWrong()'>3</button>`;}
+function numCorrect(){pop();favColorGame();}
+function numWrong(){pop();alert('Nope Bebo 😜 Try again!');}
+
+// Game 6: Favourite Colour
+function favColorGame(){screen.innerHTML=`<h1>Game 5 🎨</h1>
+<h2>Guess my favourite colour</h2>
+<button class='choice' onclick='colorWrong()'>Black</button>
+<button class='choice' onclick='colorCorrect()'>Green</button>
+<button class='choice' onclick='colorWrong()'>Yellow</button>
+<button class='choice' onclick='colorWrong()'>Grey</button>
+<button class='choice' onclick='colorWrong()'>Purple</button>`;}
+function colorCorrect(){pop();cinnaCatch();}
+function colorWrong(){pop();alert('Wrong 😜 Try again Bebo!');}
+
+// Game 7: Cinnamoroll Catch (Longer)
+let catches=0;
+function cinnaCatch(){screen.innerHTML=`<h1>Game 6 🐶</h1><h2>Catch Cinnamoroll 8 times!</h2><button class='yes' id='cinnaBtn' onclick='catchCinna()'>🐶 CINNA</button><h2 id='cinnaCount'>0 / 8</h2>`;moveCinna();}
+function moveCinna(){const btn=document.getElementById('cinnaBtn');if(!btn)return;btn.style.position='absolute';btn.style.left=Math.random()*80+'%';btn.style.top=Math.random()*70+'%';setTimeout(moveCinna,900);} 
+function catchCinna(){pop();catches++;document.getElementById('cinnaCount').innerText=catches+' / 8'; if(catches>=8){startCountdown(6, luckyIntro);}}
+
+function startCountdown(sec,cb){let c=sec;screen.innerHTML=`<h1>Countdown: ${c}</h1>`;const t=setInterval(()=>{c--;screen.innerHTML=`<h1>Countdown: ${c}</h1>`;if(c<=0){clearInterval(t);cb();}},1000);} 
+
+// Lucky Box
+let luckyTry=0;
+function luckyIntro(){screen.innerHTML='<h1>🎁 Choose a Lucky Box 🎁</h1>'+renderBoxes();}
+function renderBoxes(){let html=''; for(let i=1;i<=6;i++){html+=`<div class='box' onclick='openBox()'>BOX</div>`;} return html;}
+
+function openBox(){pop(); luckyTry++; if(luckyTry<3){screen.innerHTML='<h1>😢 Oops! Try Again!</h1>'+renderBoxes();}
+ else{screen.innerHTML=`<h1>🎉 YOU WON! 🎉</h1><h1>🍫 CHOCOLATE 🍫</h1>
+ <input id='nameInput' placeholder='Enter your name' style='font-size:26px;padding:10px;'>
+ <br><br><button class='yes' onclick='claimPrize()'>Claim Prize</button>`;}}
+
+function claimPrize(){pop();startCountdown(5, showVideos);} 
+
+function showVideos(){screen.innerHTML=`<h1>I want to ask you something, Bebo... 💌</h1>
+<iframe width='360' height='640' src='https://www.youtube.com/embed/AULhrzzyCR0' allowfullscreen></iframe><br><br>
+<iframe width='360' height='640' src='https://www.youtube.com/embed/2QjtGy_u9gU' allowfullscreen></iframe>
+<h1>💙 BEBO & LOVE FOREVER 💙</h1>`;}
+
+screen.innerHTML=`<h1>Hi Bebo 💙</h1><h1>Tap START to begin</h1><button class='yes' onclick='startSurprise()'>START</button>`;
+</script>
+</body>
+</html>
